@@ -17,20 +17,24 @@ Root/
 │       └── terraform.tfstate       # ⚠️ Local State File (Current Deployment State)
 │
 └── modules/                        # 🧩 Reusable Resource Logic
-    ├── azurerm_compute             # Virtual Machines / Scale Sets
-    ├── azurerm_key_vault           # Secret & Key Management
-    ├── azurerm_networking_components # VNet, Subnets, NSGs
-    └── azurerm_public_ip           # Public IP Addresses
+    ├── azurerm_linux_virtual_machine  # Virtual Machines
+    ├── azurerm_public_ip           #  Public IP Addresses
+    ├── azurerm_resource_group      #  Resource
+    └── azurerm_virtual_network     #  VNet
 
 ```
+
+
+
+
 
 ```
 
 Module Name                               Description
 azurerm_networking_components             "The network foundation. Creates the Virtual Network (VNet), Subnets, and Network Security Groups (NSGs)."
 azurerm_public_ip                         "Manages static or dynamic Public IPs, often required for Load Balancers or jump boxes."
-azurerm_key_vault                         "Provisions an Azure Key Vault to securely store secrets, passwords, and certificates."
-azurerm_compute                           "Deploys Virtual Machines (VMs). It likely depends on the networking module for NIC attachment.
+azurerm_virtual_network                   "Provisions an Azure Virtual network."
+azurerm_linux_virtual_machine             "Deploys Virtual Machines (VMs). It likely depends on the networking module for NIC attachment.
 
 
 
